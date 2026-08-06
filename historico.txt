@@ -1,0 +1,2 @@
+TransacaoDTO[tipo=PIX, valor=250.75, dataHora=2026-08-06T00:35:32.316797752]
+TransacaoDTO[tipo=TED, valor=1000.0, dataHora=2026-08-06T00:35:32.378463659]
