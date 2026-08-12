@@ -1,23 +1,23 @@
 package br.com.bytebank.model;
 
 public class Transacao {
-    private TransacaoTipo tipo;
+    private String tipo;
     private int id;
     private double valor;
     private String dataHora;
 
-    public Transacao(TransacaoTipo tipo, int id, double valor, String dataHora) {
+    public Transacao(String tipo, int id, double valor, String dataHora) {
         this.tipo = tipo;
         this.id = id;
         this.valor = valor;
         this.dataHora = dataHora;
     }
 
-    public TransacaoTipo getTipo() {
+    public String getTipo() {
         return tipo;
     }
 
-    public void setTipo(TransacaoTipo tipo) {
+    public void setTipo(String tipo) {
         this.tipo = tipo;
     }
 
