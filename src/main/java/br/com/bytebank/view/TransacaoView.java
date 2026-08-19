@@ -12,23 +12,49 @@ public class TransacaoView extends JFrame {
     //view nunca acessa diretamente a model
     //view pede pro controller fazer as coisas
     private TransacaoController controller = new TransacaoController();
-    private int id = 0;
+    private String[] tipos = {"PIX", "DInheiro"};
 
     public TransacaoView () {
         setTitle("ByteBank");
         setSize(600, 400);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JPanel panel = new JPanel();
-        JLabel label = new JLabel("Valor: ");
-        JTextField textField = new JTextField(10);
-        JButton button = new JButton("Salvar");
+        //PAINEIS
+        JPanel panelTopo = new JPanel(new BorderLayout());
+        panelTopo.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        JPanel panelFormulario = new JPanel(new GridLayout(5, 2, 5, 5));
+        JPanel panelBotoes = new JPanel();
 
-        panel.add(label);
-        panel.add(textField);
-        panel.add(button);
+        //campos
+        JTextField campoId = new JTextField();
+        JTextField campoValor = new JTextField();
+        JComboBox<String> comboTipo = new JComboBox<>(tipos);
 
-        add(panel, BorderLayout.NORTH);
+        //Montando formulario
+        panelFormulario.add(new JLabel("ID (Para Buscar/Deletar: "));
+        panelFormulario.add(campoId);
+        panelFormulario.add(new JLabel("Valor: (R$): "));
+        panelFormulario.add(campoValor);
+        panelFormulario.add(new JLabel("Tipo: "));
+        panelFormulario.add(comboTipo);
+
+        //botoes
+        JButton botaoSalvar = new JButton("Salvar: ");
+        JButton botaoBuscar = new JButton("Buscar (ID): ");
+        JButton botaoEditar = new JButton("Editar: ");
+        JButton botaoDeletar = new JButton("Deletar: ");
+
+        panelBotoes.add(botaoSalvar);
+        panelBotoes.add(botaoBuscar);
+        panelBotoes.add(botaoEditar);
+        panelBotoes.add(botaoDeletar);
+
+        panelTopo.add(panelFormulario, BorderLayout.CENTER);
+        panelTopo.add(panelBotoes, BorderLayout.SOUTH);
+
+
+        add(panelTopo, BorderLayout.NORTH);
+
         String[]coluna  = {"ID", "Valor", "Tipo", "Data"};
         DefaultTableModel modeloTabela = new DefaultTableModel(coluna, 0);
 
@@ -36,9 +62,14 @@ public class TransacaoView extends JFrame {
         JScrollPane scrollPane  = new JScrollPane(tabela);
 
         add(scrollPane, BorderLayout.CENTER);
-        button.addActionListener((args) -> {
-            double valor = Double.parseDouble(textField.getText());
-            Transacao novaTransacao = new Transacao("PIX", id++, valor, LocalDateTime.now().toString());
+
+        // Açao para adicionar na table
+        botaoSalvar.addActionListener((args) -> {
+            int novoId = controller.listarTodos().size() + 1;
+            double valor = Double.parseDouble(campoValor.getText());
+            Transacao novaTransacao = new Transacao("PIX", novoId, valor, LocalDateTime.now().toString());
+            controller.adicionarTransacao(novaTransacao);
+            campoValor.setText("");
         });
     }
 }
