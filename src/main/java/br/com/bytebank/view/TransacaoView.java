@@ -7,7 +7,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.time.LocalDateTime;
-import java.util.concurrent.ThreadLocalRandom;
+//https://jdatepicker.github.io/
+//adicionar TransacaoTipo e o campo de data
 
 public class TransacaoView extends JFrame {
     //view nunca acessa diretamente a model
